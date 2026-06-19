@@ -1,0 +1,46 @@
+#settingsScheduler .dhx_matrix_cell {
+    border-right: 0;
+}
+
+#settingsScheduler .weekends {
+    background-color: var(--color-base-100);
+}
+
+#settingsScheduler .dhx_timeline_data_wrapper .working {
+    display: flex;
+    font-size: 16px;
+    background: var(--color-primary-100);
+    color: var(--color-primary-600);
+}
+
+#settingsScheduler .dhx_timeline_data_wrapper .dayOff {
+    display: flex;
+    font-size: 16px;
+    background-color: var(--color-base-100);
+    color: var(--color-base-600);
+}
+
+#settingsScheduler .dhx_timeline_data_wrapper .holiday {
+    background: var(--color-accent-100);
+    color: var(--color-accent-600);
+}
+
+#settingsScheduler .working {
+    background: var(--color-primary-100);
+    color: var(--color-primary-600);
+}
+
+#settingsScheduler .dayOff {
+    display: flex;
+    background-color: var(--color-base-100);
+    color: var(--color-base-600);
+}
+
+#settingsScheduler .holiday {
+    background: var(--color-accent-100);
+    color: var(--color-accent-600);
+}
+/* enabling marked timespans for month view */
+.dhx_scheduler_month .dhx_marked_timespan {
+    /* display: flex; */
+}

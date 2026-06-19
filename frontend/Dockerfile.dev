@@ -1,0 +1,15 @@
+FROM node:22
+
+WORKDIR /app
+
+# Copy .npmrc before install so the @dhx scoped registry is used for the
+# DHTMLX trial packages (otherwise npm hits the default registry and 404s).
+COPY package*.json .npmrc ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev"]

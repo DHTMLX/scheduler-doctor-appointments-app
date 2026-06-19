@@ -1,0 +1,47 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: app-backend
+    environment:
+      NODE_ENV: production
+      BACKEND_PORT: 3001
+      CLIENT_ORIGIN: ${FRONTEND_URL:-https://dhtmlx.com}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: user
+      DB_PASSWORD: 12345
+      DB_NAME: test
+      # Stable signing secret so existing logins survive backend restarts /
+      # redeploys. Override with a strong random value via .env or the host env.
+      JWT_SECRET: ${JWT_SECRET:-demo-insecure-change-me}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+    ports: ["3001:3001"]
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+       VITE_BACKEND_API_URL: ${BACKEND_URL:-https://dhtmlx.com/docs/demo/doctor-appointment-react/demo-app/api/}
+    container_name: app-frontend
+    ports: ["80:80"]
+    environment:
+      VITE_BACKEND_API_URL: ${BACKEND_URL:-https://dhtmlx.com/docs/demo/doctor-appointment-react/demo-app/api/}
+    depends_on: [backend]
+
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      # Demo-only credentials — do not reuse in real deployments.
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: 12345
+      POSTGRES_DB: test
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

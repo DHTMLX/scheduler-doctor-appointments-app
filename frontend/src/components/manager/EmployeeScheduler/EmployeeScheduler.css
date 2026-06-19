@@ -1,0 +1,96 @@
+.timeline-section-day {
+    border-right: var(--dhx-scheduler-default-border);
+    padding: 8px;
+    flex-shrink: 0;
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    line-height: 120% !important;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.timeline-section-label {
+    --subrow-border-color: #eee;
+    display: flex;
+}
+
+.timeline-section-subrows {
+    flex: 1;
+}
+
+.timeline-section-doctor-subrow {
+    height: 25px !important;
+    line-height: 25px !important;
+    --subrow-border-color: #eee;
+    border-bottom: 1px solid var(--color-base-200);
+}
+
+.timeline-section-doctor-subrow {
+    height: 25px !important;
+    line-height: 25px !important;
+}
+
+.timeline-section-doctor-subrow:last-child {
+    border-bottom: none;
+}
+
+.past-cell {
+    background-color: var(--color-base-100);
+    --subrow-border-color: #DCDCDC !important;
+}
+
+.past-event {
+    opacity: 0.6;
+}
+
+.past-event .dhx_event_resize {
+    display: none !important;
+}
+
+.dhx_timeline_scale_header {
+    border: 0;
+}
+
+.dhx_cal_event_line {
+    background: var(--color-primary-100);
+    color: var(--color-primary-600);
+    border-radius: 5px;
+}
+
+.doctor_1 {
+    background: var(--color-primary-100);
+    color: var(--color-primary-600);
+}
+
+.doctor_2 {
+    background: var(--color-secondary-300);
+    color: var(--color-secondary-600);
+}
+
+.doctor_3 {
+    background: var(--color-success-100);
+    color: var(--color-success-600);
+}
+
+.doctor_4 {
+    background: var(--color-accent-100);
+    color: var(--color-accent-600);
+}
+
+.offHours {
+    background-color: var(--color-base-100);
+}
+
+.holiday {
+    background: var(--color-accent-100);
+    color: var(--color-accent-600);
+}
+
+.dhx_cal_month_table .dhx_marked_timespan.offHours{
+    display: none;
+}
+.red{
+    background-color: red;
+}

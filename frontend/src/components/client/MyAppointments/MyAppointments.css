@@ -1,0 +1,10 @@
+#agendaScheduler .dhx_cal_agenda_event_line_text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+}
+
+#agendaScheduler .dhx_cal_agenda_event_line_text p {
+	padding: 5px;
+}

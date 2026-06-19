@@ -1,0 +1,30 @@
+run_lint=false
+
+while read local_ref local_sha remote_ref remote_sha
+do
+  # if the target push branch is main or next, run eslint
+  if [ "$remote_ref" = "refs/heads/main" ] || [ "$remote_ref" = "refs/heads/next" ]; then
+    echo "Detected push target: ${remote_ref##refs/heads/} — will run frontend ESLint."
+    run_lint=true
+  fi
+done
+
+if [ "$run_lint" = true ]; then
+  echo "Running frontend ESLint..."
+  npm run lint:frontend
+  status=$?
+  if [ $status -ne 0 ]; then
+    echo "ESLint failed for frontend. Aborting push." >&2
+    exit $status
+  fi
+
+  echo "Running backend ESLint..."
+  npm run lint:backend
+  status=$?
+  if [ $status -ne 0 ]; then
+    echo "ESLint failed for backend. Aborting push." >&2
+    exit $status
+  fi
+fi
+
+exit 0

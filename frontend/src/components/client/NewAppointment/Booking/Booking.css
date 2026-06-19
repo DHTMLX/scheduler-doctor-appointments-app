@@ -1,0 +1,81 @@
+.wx-material-theme {
+	--wx-background-alt: var(--color-base-component);
+	--wx-background: var(--color-base);
+	--wx-button-background: #7F808C;
+	--wx-color-primary: var(--color-primary);
+	--wx-color-secondary-font-hover: #fff;
+	--wx-input-background: var(--color-base-component);
+	--wx-border: 1px solid var(--color-base-300);
+	--wx-input-border: 1px solid var(--color-base-300);
+	--wx-color-font: var(--color-base-900);
+	--wx-input-font-color: var(--color-base-900);
+	--wx-color-font-alt: var(--color-base-900);
+	--wx-input-placeholder-color: var(--color-base-placeholder);
+	--wx-label-font-color: var(--wx-color-font);
+	--wx-checkbox-font-color: var(--color-base-900);
+	--wx-checkbox-border-color: var(--wx-color-font-alt);
+	--wx-calendar-icon-color: var(--wx-icon-color);
+	--wx-calendar-font-color: var(--wx-color-font);
+	--wx-color-primary-selected: rgba(32, 84, 84, 0.75);
+	--wx-color-secondary-font: var(--wx-color-font);
+	--wx-color-font-disabled: rgba(255, 255, 255, 0.4);
+	--wx-checkbox-font-color: var(--wx-color-font);
+	--wx-modal-background: var(--wx-background);
+	--wx-popup-background: var(--wx-input-background);
+	--wx-input-border-focus: 1px solid var(--wx-color-primary);
+	--wx-color-font-disabled: var(--color-base-300);
+	--wx-color-secondary-font-hover: var(--color-base-900);
+}
+
+#booking .customLink {
+	position: absolute;
+    top: 80%;
+    left: 50%;
+	transform: translate(-50%, -50%);
+	padding: 8px 12px;
+	border: 1px solid var(--color-primary);
+	border-radius: 2px;
+	background-color: var(--color-primary);
+	color: #fff;
+	font-size: 16px;
+	cursor: pointer;
+	width: 160px;
+	text-align: center;
+}
+#booking .customLink:hover{
+	background-image: linear-gradient(#0000001a 0% 100%);
+}
+
+@media (max-width: 992px) {
+	.wx-material-theme {
+		--wx-booking-content-h-padding: 10px;
+		--wx-booking-content-padding: 10px;
+	}
+}
+
+@media (max-width: 768px) {
+	.wx-material-theme {
+		--wx-booking-content-h-padding: 5px;
+		--wx-booking-content-padding: 5px;
+	}
+}
+
+@media (max-width: 576px) {
+	#booking.wx-material-theme {
+		--wx-booking-content-h-padding: 5px;
+		--wx-booking-content-padding: 5px;
+		--wx-booking-content-max-width: 300px;
+		--wx-booking-slots-width: 250px;
+		--wx-booking-content-min-width: 200px;
+		--wx-booking-content-max-width: 300px;
+	}
+
+	#booking .wx-content {
+		padding: 0;
+		margin: 0;
+	}
+}
+
+#booking .wx-preview:hover {
+	cursor: pointer;
+}

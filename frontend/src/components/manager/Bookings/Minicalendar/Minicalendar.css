@@ -1,0 +1,41 @@
+:root {
+    --dhx-scheduler-popup-background: var(--color-base-component);
+    --dhx-scheduler-container-color: var(--color-base-900);
+}
+
+#miniCalendar .dhx_year_grid {
+    gap: 0;
+}
+
+#miniCalendar .dhx_year_week {
+    border: 0;
+    height: 25px !important;
+}
+
+#miniCalendar .dhx_scale_bar {
+    border: 0;
+}
+
+#miniCalendar .dhx_mini_calendar {
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+#miniCalendar div.dhx_month_head.dhx_year_event {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+
+#miniCalendar .dhx_calendar_click {
+    background-color: var(--color-primary-200);
+    color: #fff;
+}
+
+#miniCalendar .dhx_year_month {
+    display: flex;
+    justify-content: flex-start;
+    padding: 10px;
+}
+
+#miniCalendar .dhx_cal_prev_button {
+    left: 200px !important;
+}
